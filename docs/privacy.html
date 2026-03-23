@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>개인정보처리방침 – Golden Poo</title>
+  <style>
+    :root{--bg:#fffbf0;--fg:#1a1a1a;--accent:#d4a017;--muted:#666;--border:#e5d9c3}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;padding:24px;max-width:720px;margin:0 auto}
+    h1{font-size:1.6rem;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:24px}
+    h2{font-size:1.15rem;margin:28px 0 12px;color:var(--fg)}
+    p,li{font-size:0.95rem;color:var(--fg)}
+    ul{padding-left:20px;margin:8px 0}
+    li{margin:4px 0}
+    .meta{color:var(--muted);font-size:0.85rem;margin-bottom:20px}
+    .highlight{background:#fff3cd;border-left:4px solid var(--accent);padding:12px 16px;margin:16px 0;border-radius:4px}
+    a{color:var(--accent)}
+    .lang{text-align:right;margin-bottom:16px}
+    .lang a{text-decoration:none;padding:4px 12px;border:1px solid var(--border);border-radius:4px;font-size:0.85rem}
+  </style>
+</head>
+<body>
+  <div class="lang"><a href="privacy-en.html">English</a></div>
+
+  <h1>개인정보처리방침</h1>
+  <p class="meta">시행일: 2026년 5월 1일 | 최종 수정: 2026년 3월 23일</p>
+
+  <div class="highlight">
+    <strong>핵심 원칙: Zero-Footprint (제로-풋프린트)</strong><br>
+    Golden Poo는 촬영 원본을 기기 밖으로 전송하지 않으며, 분석 즉시 완전 파기합니다. 수치 데이터만 기기에 저장됩니다.
+  </div>
+
+  <h2>1. 개인정보 처리 목적</h2>
+  <p>Golden Poo(이하 "앱")는 다음 목적으로 개인정보를 처리합니다.</p>
+  <ul>
+    <li>회원 식별 및 서비스 제공 (로그인)</li>
+    <li>아기 건강 분석 기록 저장 및 동기화</li>
+    <li>서비스 품질 개선을 위한 익명 통계 분석</li>
+    <li>데이터 기부(선택) 시 AI 학습 데이터 수집</li>
+  </ul>
+
+  <h2>2. 수집하는 개인정보 항목</h2>
+  <ul>
+    <li><strong>필수:</strong> 이메일 주소 (Google/Apple 로그인), 기기 식별 정보(Firebase Instance ID)</li>
+    <li><strong>선택:</strong> 아기 이름, 생년월일, 수유 유형</li>
+    <li><strong>자동 수집:</strong> 앱 사용 통계(Firebase Analytics), 오류 로그(Firebase Crashlytics)</li>
+    <li><strong>선택 기부:</strong> 익명화된 분석 이미지 (EXIF 메타데이터 완전 제거, 512px 축소)</li>
+  </ul>
+
+  <h2>3. 사진 촬영 및 처리</h2>
+  <div class="highlight">
+    <strong>중요:</strong> 카메라로 촬영한 원본 사진은 분석 완료 즉시 기기에서 삭제됩니다. 서버에 원본 사진이 전송되지 않습니다.
+  </div>
+  <ul>
+    <li>촬영 → 온디바이스 분석(C++ 엔진) → EXIF 제거 → 원본 즉시 삭제</li>
+    <li>분석 결과(수치)만 기기 로컬 DB에 저장</li>
+    <li>"데이터 기부" 동의 시에만 익명화된 이미지(512px, EXIF 제거)를 Firebase Storage에 업로드</li>
+    <li>업로드된 기부 데이터는 2년 보관 후 자동 파기</li>
+  </ul>
+
+  <h2>4. 개인정보 보관 기간</h2>
+  <ul>
+    <li><strong>계정 정보:</strong> 회원 탈퇴 시까지</li>
+    <li><strong>분석 기록:</strong> 회원 탈퇴 시 즉시 삭제</li>
+    <li><strong>기부 데이터:</strong> 업로드 후 2년, 이후 자동 파기</li>
+    <li><strong>촬영 원본:</strong> 분석 완료 즉시 파기 (보관하지 않음)</li>
+  </ul>
+
+  <h2>5. 제3자 제공</h2>
+  <p>앱은 개인정보를 제3자에게 판매하거나 공유하지 않습니다. 단, 다음 서비스 제공에 필요한 최소한의 데이터가 처리됩니다.</p>
+  <ul>
+    <li><strong>Firebase (Google):</strong> 인증, 데이터 동기화, 분석, 오류 리포팅</li>
+    <li><strong>RevenueCat:</strong> 구독 관리 (Stage 1.5 이후)</li>
+  </ul>
+
+  <h2>6. 이용자의 권리</h2>
+  <ul>
+    <li>개인정보 열람, 정정, 삭제 요청</li>
+    <li>데이터 기부 동의 철회 (Settings → 기부 설정)</li>
+    <li>계정 탈퇴 (Settings → 계정 탈퇴) — 모든 데이터 즉시 삭제</li>
+    <li>알림 수신 거부 (Settings → 알림 설정)</li>
+  </ul>
+
+  <h2>7. 개인정보 보호 조치</h2>
+  <ul>
+    <li>모든 네트워크 통신 HTTPS(TLS 1.2+) 암호화</li>
+    <li>Firebase App Check를 통한 앱 무결성 검증</li>
+    <li>Firestore/Storage 보안 규칙으로 사용자 데이터 격리</li>
+    <li>온디바이스 처리로 민감 데이터 외부 전송 최소화</li>
+  </ul>
+
+  <h2>8. 만 14세 미만 아동</h2>
+  <p>본 앱은 보호자(부모)가 아기의 건강 기록을 위해 사용하는 것을 전제로 합니다. 만 14세 미만 아동이 직접 사용하는 경우, 법정대리인의 동의가 필요합니다.</p>
+
+  <h2>9. 개인정보 처리방침 변경</h2>
+  <p>본 방침이 변경될 경우, 앱 내 공지 및 본 페이지를 통해 사전 고지합니다.</p>
+
+  <h2>10. 문의</h2>
+  <p>개인정보 관련 문의: <a href="mailto:support@goldenpoo.com">support@goldenpoo.com</a></p>
+
+</body>
+</html>
